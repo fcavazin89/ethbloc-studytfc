@@ -1,0 +1,20 @@
+# Repositórios de estudo locais (muito grandes para o GitHub)
+go-ethereum-master/
+EIP/
+lighthouse-stable/
+nethermind-master/
+teku-master/
+solidity-examples-master/
+
+# Node
+node_modules/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+
+# OS
+.DS_Store
+Thumbs.db

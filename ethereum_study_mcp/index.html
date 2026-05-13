@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethereum Study Hub</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h1>⟠ Ethereum</h1>
+            <p>Study Hub</p>
+        </div>
+        
+        <nav class="nav-menu">
+            <div class="nav-item active" onclick="showSection('explorer')">
+                <span class="icon">🔍</span>
+                <span>Explorer</span>
+            </div>
+            <div class="nav-item" onclick="showSection('modules')">
+                <span class="icon">📦</span>
+                <span>Módulos</span>
+            </div>
+            <div class="nav-item" onclick="showSection('eips')">
+                <span class="icon">📜</span>
+                <span>EIPs</span>
+            </div>
+            <div class="nav-item" onclick="showSection('guide')">
+                <span class="icon">📖</span>
+                <span>Guia</span>
+            </div>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div class="stat-mini">
+                <div class="stat-value">800+</div>
+                <div class="stat-label">EIPs</div>
+            </div>
+            <div class="stat-mini">
+                <div class="stat-value">10</div>
+                <div class="stat-label">Módulos</div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Explorer Section -->
+        <section id="explorer" class="content-section active">
+            <header class="section-header">
+                <h2>🔍 Code Explorer</h2>
+                <p>Busque e explore o código-fonte dos repositórios Ethereum</p>
+            </header>
+            
+            <div class="search-container">
+                <input type="text" id="search-input" class="search-input" 
+                       placeholder="Buscar: merkle, keccak, rlp, consensus...">
+                <select id="repo-select" class="search-select">
+                    <option value="go-ethereum">go-ethereum (Geth)</option>
+                    <option value="eips">EIPs</option>
+                </select>
+                <button class="btn-primary" onclick="search()">Buscar</button>
+            </div>
+            
+            <div id="search-results" class="results-grid"></div>
+        </section>
+
+        <!-- Modules Section -->
+        <section id="modules" class="content-section">
+            <header class="section-header">
+                <h2>📦 Módulos go-ethereum</h2>
+                <p>Explore a arquitetura do cliente Geth</p>
+            </header>
+            
+            <div class="modules-grid" id="modules-grid"></div>
+        </section>
+
+        <!-- EIPs Section -->
+        <section id="eips" class="content-section">
+            <header class="section-header">
+                <h2>📜 Ethereum Improvement Proposals</h2>
+                <p>Propostas que definem o protocolo Ethereum</p>
+            </header>
+            
+            <div class="tabs" id="eip-tabs"></div>
+            <div class="eips-list" id="eips-list"></div>
+        </section>
+
+        <!-- Guide Section -->
+        <section id="guide" class="content-section">
+            <header class="section-header">
+                <h2>📖 Guia de Estudo</h2>
+                <p>Roteiro estruturado para aprender Ethereum</p>
+            </header>
+            
+            <div class="guide-grid">
+                <div class="guide-card" onclick="showGuide('basics')">
+                    <div class="guide-number">01</div>
+                    <h3>🔐 Fundamentos</h3>
+                    <p>Criptografia, hashes, assinaturas digitais e Merkle trees</p>
+                </div>
+                <div class="guide-card" onclick="showGuide('evm')">
+                    <div class="guide-number">02</div>
+                    <h3>⚙️ EVM</h3>
+                    <p>Ethereum Virtual Machine, opcodes, gas e execução</p>
+                </div>
+                <div class="guide-card" onclick="showGuide('consensus')">
+                    <div class="guide-number">03</div>
+                    <h3>🔗 Consenso</h3>
+                    <p>Proof of Stake, Casper FFG e finality</p>
+                </div>
+                <div class="guide-card" onclick="showGuide('p2p')">
+                    <div class="guide-number">04</div>
+                    <h3>🌐 Networking</h3>
+                    <p>devp2p, discovery, gossip e sincronização</p>
+                </div>
+            </div>
+            
+            <div id="guide-content" class="guide-content"></div>
+        </section>
+    </main>
+
+    <!-- Code Panel -->
+    <aside class="code-panel" id="codePanel">
+        <div class="code-panel-header">
+            <div class="code-panel-title" id="codePanelTitle">
+                <span class="file-icon">📄</span>
+                <span id="fileName">Nenhum arquivo selecionado</span>
+            </div>
+            <div class="code-panel-actions">
+                <button class="btn-icon" onclick="copyCode()" title="Copiar código">
+                    📋
+                </button>
+                <button class="btn-icon" onclick="closeCodePanel()" title="Fechar">
+                    ✕
+                </button>
+            </div>
+        </div>
+        
+        <div class="code-panel-stats" id="codeStats"></div>
+        
+        <div class="code-panel-content" id="codePanelContent">
+            <div class="empty-state">
+                <span class="empty-icon">📂</span>
+                <p>Selecione um arquivo para visualizar</p>
+            </div>
+        </div>
+    </aside>
+
+    <script src="/app.js"></script>
+</body>
+</html>
